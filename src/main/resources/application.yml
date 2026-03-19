@@ -1,0 +1,31 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:myapp-keystore.p12
+    key-store-type: PKCS12
+    key-store-password: changeit
+    key-password: changeit
+  servlet:
+    session:
+      cookie:
+        domain: myapp.local
+        same-site: lax
+        secure: true
+        http-only: true
+      timeout: 30m
+
+webauthn:
+  rp:
+    name: "Multi-Domain WebAuthn POC"
+    allowed-origins:
+      - https://myapp.local:8443
+      - https://gmail.myapp.local:8443
+      - https://youtube.myapp.local:8443
+      - https://kids.myapp.local:8443
+      - https://google.plus.app.local.com:8443
+    related-origins:
+      "[gmail.myapp.local]":
+        - https://google.plus.app.local.com:8443
+      "[youtube.myapp.local]":
+        - https://google.plus.app.local.com:8443

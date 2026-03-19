@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.war
+.mvn/
+src/main/resources/myapp-keystore.p12
+src/main/resources/*.p12
+src/main/resources/*.jks
+.DS_Store
+*.iml
+.idea/
+.vscode/
+certs/
+*.log
